@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Ebe 💖</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(135deg, #ffe4ec, #ffc0d9);
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        .noidung {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .khung {
+            background: linear-gradient(135deg, #ff69b4, #ff9acb);
+            border-radius: 24px;
+            padding: 25px 20px;
+            text-align: center;
+            width: 92%;
+            max-width: 420px;
+            box-shadow: 0 15px 35px rgba(255,105,180,0.6);
+            z-index: 2;
+        }
+
+            .khung p {
+                color: white;
+                font-size: 26px;
+                font-weight: bold;
+                margin-bottom: 15px;
+            }
+
+            .khung img {
+                width: 110px;
+                height: 110px;
+                border-radius: 50%;
+                border: 4px solid white;
+                object-fit: cover;
+                margin-bottom: 15px;
+                cursor: pointer;
+            }
+
+            .khung video {
+                width: 100%;
+                border-radius: 16px;
+                border: 3px solid white;
+            }
+
+        /* MODAL */
+        .modal-hong {
+            background: linear-gradient(135deg, #ff69b4, #ffb6c1);
+            border-radius: 22px;
+            color: white;
+        }
+
+        .popup-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+        }
+
+        /* TIM BAY */
+        .heart {
+            position: absolute;
+            color: #ff4d8d;
+            font-size: 18px;
+            animation: bay 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes bay {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-100vh) scale(1.8);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="noidung">
+        <div class="khung">
+            <p>Ebe 💖</p>
+
+            <img src="../img/van.jpg" data-bs-toggle="modal" data-bs-target="#popupAnh">
+
+            <video id="myVideo" autoplay muted loop playsinline>
+                <source src="../img/video.mp4" type="video/mp4">
+            </video>
+
+            <!-- NHẠC -->
+            <audio id="myAudio" autoplay loop>
+                <source src="img/nhac.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="popupAnh" tabindex="-1">
+        <div class="modal-dialog modal-sm modal-dialog-centered">
+            <div class="modal-content modal-hong text-center">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Hẹ hẹ 💖</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="../img/van.jpg" class="popup-img mb-3">
+                    <p>
+                        Abe sạc ping cho ebe 🌸<br>
+                        Chúc ebe luôn vui vẻ và hạnh phúc 💖
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        /* TỰ BẬT TIẾNG (KHI NGƯỜI DÙNG CHẠM MÀN HÌNH LẦN ĐẦU) */
+        document.addEventListener("click", function () {
+            document.getElementById("myVideo").muted = false;
+            document.getElementById("myVideo").play();
+            document.getElementById("myAudio").play();
+        }, { once: true });
+
+        /* TIM BAY */
+        function taoTim() {
+            const tim = document.createElement("div");
+            tim.className = "heart";
+            tim.innerHTML = "💖";
+            tim.style.left = Math.random() * 100 + "vw";
+            tim.style.fontSize = Math.random() * 20 + 16 + "px";
+            document.body.appendChild(tim);
+
+            setTimeout(() => {
+                tim.remove();
+            }, 6000);
+        }
+
+        setInterval(taoTim, 300);
+    </script>
+
+</body>
+</html>
